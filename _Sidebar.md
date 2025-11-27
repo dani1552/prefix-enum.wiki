@@ -1,2 +1,2 @@
-[**📍 prefix‐enum 위키**](https://github.com/dani1552/prefix-enum/wiki/%F0%9F%93%8D-prefix%E2%80%90enum-%EC%9C%84%ED%82%A4) <br/>
-[**➡️ prefix‐enum 도입 전후 비교**](https://github.com/dani1552/prefix-enum/wiki/%F0%9F%93%8D-prefix%E2%80%90enum-%EC%9C%84%ED%82%A4)
+### [**📍 prefix‐enum 위키**](https://github.com/dani1552/prefix-enum/wiki/%F0%9F%93%8D-prefix%E2%80%90enum-%EC%9C%84%ED%82%A4) <br/>
+### [**➡️ prefix‐enum 도입 전후 비교**](https://github.com/dani1552/prefix-enum/wiki/%F0%9F%93%8D-prefix%E2%80%90enum-%EC%9C%84%ED%82%A4)
