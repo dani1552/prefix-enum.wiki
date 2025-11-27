@@ -3,13 +3,13 @@
 
 `prefix-enum`은 **카테고리 기반 prefix 규칙으로 고유 키를 생성·관리하는 TypeScript 유틸리티**입니다.
 
-실제 서비스(예: 매칭/취향 기반 서비스)에서 다음과 같은 상황을 편하게 다루는 것을 목표로 합니다.
+실제 서비스에서 다음과 같은 상황을 편하게 다루는 것을 목표로 합니다.
 
 * 나의 성향, 선호하는 사람 성향 등 **중복되는 enum이 많은 경우**
 * 결제 상태, 주문 상태처럼 **서로 다른 도메인의 상태 enum**
 * AI 추천, API 응답, 프론트 전용 키워드 등 **출처가 다른 키워드 그룹**
 
-핵심은 다음 세 가지입니다.
+핵심 로직은 다음 세 가지입니다.
 
 1. `prefixEnum`
    → 카테고리별로 prefix가 붙은 고유 키(예: `SMOKING_TRYING_TO_QUIT`)와 라벨 정보를 만듭니다.
@@ -18,13 +18,13 @@
 3. `getKeywordLabel`
    → 서비스 코드에서는 “키만 넘기면 라벨을 얻는” 단순한 조회 API만 사용하도록 합니다.
 
-> 정리하면, '카테고리 + 값 조합으로 항상 같은 규칙의 키를 만들고, 여러 enum을 한 번에 안전하게 관리할 수 있게 하는 것'**이 이 라이브러리의 역할입니다.
+> 정리하면, 카테고리 + 값으로 된 항상 같은 규칙의 키를 만들고, 여러 enum을 한 번에 안전하게 관리할 수 있게 하는 것이 이 라이브러리의 목표입니다.
 
 ---
 
 ### 2. 왜 만들었나요?
 
-`prefix-enum`은 실제 Tuning 프로젝트에서 겪은 문제들을 해결하기 위해 설계되었습니다.
+`prefix-enum`은 실제 개발중인 프로젝트에서 겪은 문제들을 해결하기 위해 설계되었습니다.
 유저 성향/선호도 정보를 enum으로 관리하고, UI에서는 한글 라벨로 보여주는 과정에서 다음과 같은 이슈가 반복적으로 발생했습니다.
 
 1. **카테고리가 다른데 value는 같은 경우 (중복 충돌)**
@@ -37,7 +37,7 @@ Drinking.TRYING_TO_QUIT
 * value만 보고 매핑하면 두 enum 모두 `TRYING_TO_QUIT`라서 **어느 카테고리인지 구분할 수 없습니다.**
 * 그 결과, 흡연 관련 키워드에 음주 라벨이 찍히는 등 **잘못된 라벨 렌더링**이 실제로 발생했습니다.
 
-2. **포맷 불일치(camelCase ↔ SNAKE_CASE ↔ 조합 규칙 불일치)**
+2. **포맷 불일치 (camelCase ↔ SNAKE_CASE ↔ 조합 규칙 불일치)**
 
 * API 응답: `preferredPeople` (camelCase)
 * enum key: `PREFERRED_PEOPLE_RELIABLE` (SNAKE_CASE)
@@ -48,10 +48,7 @@ Drinking.TRYING_TO_QUIT
 
 3. **여러 enum 그룹을 수동 병합할 때 발생하는 오류**
 
-* 서로 다른 enum 파일을 하나의 객체로 수동 병합하다 보니
-
-  * 중복 키를 미리 탐지하기 어렵고, 새로운 enum이 추가될 때마다 구조를 맞추는 작업이 반복됐습니다.
-  * 특히 이 과정에서'특정 카테고리만 누락되는 버그가 자주 발생했습니다.
+* 서로 다른 enum 파일을 하나의 객체로 수동 병합하다 보니 중복 키를 미리 탐지하기 어렵고, 새로운 enum이 추가될 때마다 구조를 맞추는 작업이 반복됐습니다. 특히 이 과정에서 '특정 카테고리만 누락되는 버그가 자주 발생했습니다.
 
 4. **프론트/백/앱 간 규칙 불일치**
 
@@ -82,7 +79,7 @@ Drinking.TRYING_TO_QUIT
   * `trying_to_quit`, `TryingToQuit`, `TRYING_TO_QUIT` 등 다양한 값이 들어와도
     → `TRYING_TO_QUIT`로 정규화합니다.
 
-이 단계 덕분에, 이후 로직에서는 **문자열 포맷을 신경 쓰지 않고도** 항상 동일한 기준으로 비교·조립할 수 있습니다.
+이 단계 덕분에, 이후 로직에서는 **문자열 포맷을 신경 쓰지 않고도** 항상 동일한 기준으로 비교할 수 있습니다.
 
 #### 3-2. 고유 키 생성: `CATEGORY_VALUE` 규칙
 
@@ -96,10 +93,7 @@ Drinking.TRYING_TO_QUIT
   // "PREFERRED_PEOPLE_RELIABLE"
   ```
 
-* 내부적으로는 `ensureUnique(map, key)`를 통해
-
-  * 이미 존재하는 키가 들어오면 즉시 `Error`를 던져
-  * **중복 충돌을 초기화/테스트 단계에서 바로 발견**할 수 있도록 합니다.
+* 내부적으로는 `ensureUnique(map, key)`를 통해 이미 존재하는 키가 들어오면 즉시 `Error`를 던져 **중복 충돌을 초기화/테스트 단계에서 바로 발견**할 수 있도록 합니다.
 
 #### 3-3. 기존 enum 재활용: `enumToDefinitions`
 
@@ -107,10 +101,7 @@ Drinking.TRYING_TO_QUIT
 
 * `enumToDefinitions(enumType)`
   → `"TRYING_TO_QUIT": "TRYING_TO_QUIT"` 형태의 정의로 변환
-* 이 결과를 `prefixEnum`에 넘겨 사용하면,
-
-  * 기존 enum 자산은 그대로 유지하면서
-  * 키워드 관리 구조만 새롭게 정리할 수 있습니다.
+* 이 결과를 `prefixEnum`에 넘겨 사용하면, 기존 enum 자산은 그대로 유지하면서 키워드 관리 구조만 새롭게 정리할 수 있습니다.
 
 #### 3-4. 여러 그룹 병합: `buildKeywordMap`
 
@@ -124,9 +115,8 @@ const map = buildKeywordMap({
 });
 ```
 
-* 내부적으로 정규화, 키 생성, 중복 검사, 라벨 매핑을 수행한 뒤
-* 최종적으로 **전역에서 공유 가능한 단일 `KeywordMap`**을 반환합니다.
-* 이 맵이 말 그대로 “**키워드 관련 진실의 단일 소스(single source of truth)**”가 됩니다.
+* 내부적으로 정규화, 키 생성, 중복 검사, 라벨 매핑을 수행한 뒤 최종적으로 **전역에서 공유 가능한 단일 `KeywordMap`**을 반환합니다.
+* 이 맵이 말 그대로 키워드 관련 single source of truth가 됩니다.
 
 #### 3-5. 라벨 조회: `getKeywordLabel`
 
@@ -141,21 +131,17 @@ const label = getKeywordLabel(map, "SMOKING_TRYING_TO_QUIT", {
 
 옵션은 다음과 같이 동작합니다.
 
-* `fallback`
-
-  * 매핑 실패 시 사용할 기본 텍스트를 지정합니다.
-* `strict`
-
-  * `true`인 경우 fallback 없이 에러를 던져, 누락된 키를 개발 단계에서 강하게 잡을 수 있습니다.
-* `debug`
-
-  * 매핑 실패 시 `console.warn`을 출력해, 로깅을 통해 문제를 추적할 수 있도록 돕습니다.
+옵션 | 설명 | 동작 예시
+-- | -- | --
+fallback | 매핑 실패 시 사용할 기본 텍스트를 지정합니다. | 키가 없을 경우 "-" 반환
+strict | true인 경우 fallback 없이 에러를 던져, 누락된 키를 개발 단계에서 강하게 잡을 수 있습니다. | 누락된 키 발견 시 throw new Error
+debug | 매핑 실패 시 console.warn으로 로그를 출력해 문제 추적에 도움을 줍니다. | console.warn("[prefix-enum] Missing key: ...")
 
 ---
 
 ### 4. 적용 흐름 예시
 
-실제 도입 시 어떤 단계를 거치는지, 간단한 흐름 기준으로 정리해 보겠습니다.
+실제 도입 시 어떤 단계를 거치는지, 간단한 흐름을 기준으로 정리해 보겠습니다.
 
 #### 4-1. 정의 단계: 도메인별 enum/객체 정의
 
@@ -268,7 +254,7 @@ function KeywordTag({ keywordKey }: { keywordKey: string }) {
 
 등을 테스트로 보장합니다.
 
-기존 라이브러리들(`ts-enum-mapper`, `enum-plus` 등)은 주로
+기존 라이브러리들은 주로
 
 * enum ↔ 라벨 간 매핑을 간편하게 만들고
 * enum 값을 안전하게 다루도록 돕는 데 초점이 맞춰져 있습니다.
@@ -281,17 +267,16 @@ function KeywordTag({ keywordKey }: { keywordKey: string }) {
 * **여러 enum 그룹을 하나의 KeywordMap으로 병합**
 * **라벨 조회 + fallback/strict/debug 전략까지 포함한 “키워드 관리 풀 패키지”**
 
-즉, 단순 매핑 유틸이 아니라 **“여러 출처의 enum 키워드를 한 번에 관리하는 인프라 레벨 도구”**라는 점이 차별점입니다.
+단순 매핑 유틸이 아니라 **여러 출처의 enum 키워드를 한 번에 관리하는 인프라 레벨 도구**라는 점을 큰 차별점으로 둘 수 있습니다.
 
 ---
 
 ### 7. 레퍼런스
 
-* 블로그 사례
+* **문제를 기록한 테크블로그**
+  * [[Next.js] 중복 ENUM 값 충돌로 인해 발생한 키워드 매핑 오류 해결하기](https://dani1552.tistory.com/84)
+  * [[Next.js] ENUM 키워드 매핑 실패로 인해 발생한 한글 변환 오류 해결하기](https://dani1552.tistory.com/85)
 
-  * [중복 ENUM 값 충돌 해결](https://dani1552.tistory.com/84)
-  * [한글 변환 오류 해결](https://dani1552.tistory.com/85)
-* GitHub
-
+* **GitHub**
   * Repository: [https://github.com/dani1552/prefix-enum](https://github.com/dani1552/prefix-enum)
   * Issues: [https://github.com/dani1552/prefix-enum/issues](https://github.com/dani1552/prefix-enum/issues)
