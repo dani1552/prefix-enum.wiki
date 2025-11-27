@@ -1,2 +1,3 @@
 ### [**📍 prefix‐enum 위키**](https://github.com/dani1552/prefix-enum/wiki) <br/>
 ### [**➡️ prefix‐enum 도입 전후 비교**](https://github.com/dani1552/prefix-enum/wiki/prefix%E2%80%90enum-%EB%8F%84%EC%9E%85-%EC%A0%84%ED%9B%84-%EB%B9%84%EA%B5%90)
+### [**♟️ 빌드, 린트, 의존성 전략**](https://github.com/dani1552/prefix-enum/wiki/%E2%99%9F%EF%B8%8F-%EB%B9%8C%EB%93%9C,-%EB%A6%B0%ED%8A%B8,-%EC%9D%98%EC%A1%B4%EC%84%B1-%EC%A0%84%EB%9E%B5)
