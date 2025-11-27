@@ -12,7 +12,7 @@
 핵심 로직은 다음 세 가지입니다.
 
 1. `prefixEnum`
-   → 카테고리별로 prefix가 붙은 고유 키(예: `SMOKING_TRYING_TO_QUIT`)와 라벨 정보를 만듭니다.
+   → 카테고리별로 prefix가 붙은 고유 키(`SMOKING_TRYING_TO_QUIT`)와 라벨 정보를 만듭니다.
 2. `buildKeywordMap`
    → 여러 카테고리 결과를 하나의 `KeywordMap`으로 병합합니다.
 3. `getKeywordLabel`
