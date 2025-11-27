@@ -1,3 +1,4 @@
+## 📍 prefix‐enum 위키
 ### 1. 라이브러리 개요
 
 `prefix-enum`은 **카테고리 기반 prefix 규칙으로 고유 키를 생성·관리하는 TypeScript 유틸리티**입니다.
