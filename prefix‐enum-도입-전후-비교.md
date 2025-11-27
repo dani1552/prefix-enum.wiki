@@ -3,8 +3,11 @@
 ---
 
 ### 1. 시나리오 개요
+<img width="800" alt="tunt" src="https://github.com/user-attachments/assets/8b5bbe47-baf0-4fe2-8505-a2499fbda126" />
 
-* **도메인**: 유저의 흡연/음주 성향을 나타내는 enum
+
+* **도메인**: 유저의 성향을 나타내는 enum 카드
+
 * **요구사항**
   * UI에는 항상 한글 라벨(`금연중`, `비흡연` 등)을 출력
   * 카테고리와 값만 알면 라벨을 가져올 수 있어야 함
@@ -157,7 +160,7 @@ export function KeywordTag({ keywordKey }: { keywordKey: string }) {
 
 ---
 
-### 6. 실제 전환 팁
+### 6. 도입하기
 
 1. **기존 enum을 그대로 사용**
    * `enumToDefinitions` 또는 `prefixEnum("category", ExistingEnum)`을 활용해 마이그레이션 비용을 최소화합니다.
